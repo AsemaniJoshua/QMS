@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { Image, Text, TextInput, TouchableOpacity, View, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import Toast from 'react-native-toast-message';
 
 const LoginScreen = () => {
   const [email, setEmail] = useState('');
@@ -15,6 +16,12 @@ const LoginScreen = () => {
     if (email === 'test@example.com' && password === 'password') {
       try {
         await AsyncStorage.setItem('userToken', 'dummy-token');
+        Toast.show({
+          type: 'sweetalert',
+          text1: 'Login Successful',
+          text2: 'Welcome back!',
+          props: { type: 'success' }
+        });
         router.replace('/(tabs)');
       } catch (e) {
         Alert.alert('Error', 'Failed to save login data.');

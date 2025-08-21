@@ -1,8 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
-import { Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Text, TextInput, TouchableOpacity, View, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import Toast from 'react-native-toast-message';
 
 const SignUpScreen = () => {
   const [fullName, setFullName] = useState('');
@@ -12,7 +13,18 @@ const SignUpScreen = () => {
   const router = useRouter();
 
   const handleSignUp = () => {
-    // Add validation logic here
+    if (password !== confirmPassword) {
+      Alert.alert('Error', 'Passwords do not match.');
+      return;
+    }
+    // Simulate a signup process
+    console.log('Simulating signup with:', { fullName, email, password });
+    Toast.show({
+      type: 'sweetalert',
+      text1: 'Account Created',
+      text2: 'Your account has been created successfully!',
+      props: { type: 'success' }
+    });
     router.replace('/(tabs)');
   };
 

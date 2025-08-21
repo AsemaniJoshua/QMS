@@ -1,19 +1,27 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
-import { Text, TextInput, TouchableOpacity, View, ScrollView, Image } from 'react-native';
+import { Text, TextInput, TouchableOpacity, View, ScrollView, Image, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import profileData from '@/data/profile.json';
+import Toast from 'react-native-toast-message';
 
 const EditProfileScreen = () => {
   const router = useRouter();
   const [fullName, setFullName] = useState(profileData.full_name);
   const [email, setEmail] = useState(profileData.email);
   const [phoneNumber, setPhoneNumber] = useState(profileData.phone_number);
+  const [address, setAddress] = useState(profileData.address || ''); // Initialize with existing address or empty string
 
   const handleSave = () => {
-    // Logic to save profile changes
-    console.log('Saving profile:', { fullName, email, phoneNumber });
+    // Simulate saving profile changes
+    console.log('Saving profile:', { fullName, email, phoneNumber, address });
+    Toast.show({
+      type: 'sweetalert',
+      text1: 'Profile Updated',
+      text2: 'Your profile has been saved successfully!',
+      props: { type: 'success' }
+    });
     router.back();
   };
 
@@ -65,6 +73,15 @@ const EditProfileScreen = () => {
               value={phoneNumber}
               onChangeText={setPhoneNumber}
               keyboardType="phone-pad"
+            />
+
+            <Text className="text-base text-gray-600 mb-2">Address</Text>
+            <TextInput
+              className="w-full h-14 bg-white rounded-xl px-4 mb-4 text-base border border-gray-200"
+              placeholder="Address"
+              placeholderTextColor="#6B7280"
+              value={address}
+              onChangeText={setAddress}
             />
           </View>
 

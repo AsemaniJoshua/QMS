@@ -16,5 +16,41 @@
     "date": "2025-08-28",
     "time": "2:00 PM",
     "status": "Pending"
+  },
+  {
+    "appointment_id": "a3",
+    "service_id": "101",
+    "service_name": "Passport Application",
+    "organization_name": "Passport Office",
+    "date": "2025-07-15",
+    "time": "09:00 AM",
+    "status": "Completed"
+  },
+  {
+    "appointment_id": "a4",
+    "service_id": "205",
+    "service_name": "Driving License Renewal",
+    "organization_name": "DVLA",
+    "date": "2025-08-10",
+    "time": "11:00 AM",
+    "status": "Cancelled"
+  },
+  {
+    "appointment_id": "a5",
+    "service_id": "301",
+    "service_name": "Tax Consultation",
+    "organization_name": "GRA",
+    "date": "2025-09-01",
+    "time": "03:30 PM",
+    "status": "Confirmed"
+  },
+  {
+    "appointment_id": "a6",
+    "service_id": "102",
+    "service_name": "Birth Certificate Request",
+    "organization_name": "Births & Deaths Registry",
+    "date": "2025-09-10",
+    "time": "01:00 PM",
+    "status": "Pending"
   }
 ]

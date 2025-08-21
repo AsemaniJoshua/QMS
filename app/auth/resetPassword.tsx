@@ -10,8 +10,13 @@ const ResetPasswordScreen = () => {
   const router = useRouter();
 
   const handleResetPassword = () => {
-    // Logic to reset password
-    console.log('Resetting password...');
+    if (newPassword !== confirmPassword) {
+      Alert.alert('Error', 'Passwords do not match.');
+      return;
+    }
+    // Simulate password reset
+    console.log('Simulating password reset with:', { newPassword, confirmPassword });
+    Alert.alert('Success', 'Password has been reset successfully!');
     router.replace('/auth/login');
   };
 
