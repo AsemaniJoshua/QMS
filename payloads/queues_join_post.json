@@ -1,0 +1,10 @@
+{
+  "endpoint": "/api/queues/join",
+  "method": "POST",
+  "description": "Join a specific queue.",
+  "request_payload": {
+    "service_id": "service_id",
+    "location_id": "location_id",
+    "sub_service_id": "sub_service_id"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "endpoint": "/api/onboarding",
+  "method": "GET",
+  "description": "Get the content for the onboarding screens.",
+  "response_payload": "Array of onboarding objects from onboarding.json"
+}

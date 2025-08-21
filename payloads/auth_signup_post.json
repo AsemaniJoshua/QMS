@@ -1,0 +1,10 @@
+{
+  "endpoint": "/api/auth/signup",
+  "method": "POST",
+  "description": "User registration.",
+  "request_payload": {
+    "fullName": "John Doe",
+    "email": "user@example.com",
+    "password": "userpassword"
+  }
+}

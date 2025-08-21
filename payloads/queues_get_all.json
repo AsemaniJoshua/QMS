@@ -1,0 +1,6 @@
+{
+  "endpoint": "/api/queues",
+  "method": "GET",
+  "description": "Get a list of all queues.",
+  "response_payload": "Array of queue objects from queues.json"
+}

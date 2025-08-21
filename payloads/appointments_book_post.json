@@ -1,0 +1,12 @@
+{
+  "endpoint": "/api/appointments",
+  "method": "POST",
+  "description": "Book a new appointment.",
+  "request_payload": {
+    "service_id": "202",
+    "service_name": "New Connection Inquiry",
+    "organization_name": "Ghana Water Company",
+    "date": "2025-08-25",
+    "time": "10:30 AM"
+  }
+}

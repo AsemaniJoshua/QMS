@@ -1,0 +1,6 @@
+{
+  "endpoint": "/api/services/{id}",
+  "method": "GET",
+  "description": "Get details of a specific service.",
+  "response_payload": "A single service object from services.json"
+}

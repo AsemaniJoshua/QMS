@@ -1,16 +1,28 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
-import { Image, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Image, Text, TextInput, TouchableOpacity, View, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const LoginScreen = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const router = useRouter();
 
-  const handleLogin = () => {
-    router.replace('/(tabs)');
+  const handleLogin = async () => {
+    // Simulate a login process
+    if (email === 'test@example.com' && password === 'password') {
+      try {
+        await AsyncStorage.setItem('userToken', 'dummy-token');
+        router.replace('/(tabs)');
+      } catch (e) {
+        Alert.alert('Error', 'Failed to save login data.');
+        console.error(e);
+      }
+    } else {
+      Alert.alert('Login Failed', 'Invalid email or password.');
+    }
   };
 
   return (

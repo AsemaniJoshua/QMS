@@ -51,7 +51,7 @@ export default function TabLayout() {
                 }}
             />
             <Tabs.Screen
-                name="others/ServicesScreen"
+                name="create"
                 options={{
                     title: '', // Empty title to hide the label
                     tabBarIcon: () => <CreateQueueButton onPress={() => router.push("/others/ServicesScreen")} />, // Hide the default icon

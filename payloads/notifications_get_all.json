@@ -1,0 +1,6 @@
+{
+  "endpoint": "/api/notifications",
+  "method": "GET",
+  "description": "Get a list of all notifications for the user.",
+  "response_payload": "Array of notification objects from notifications.json"
+}

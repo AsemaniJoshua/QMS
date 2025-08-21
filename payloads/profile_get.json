@@ -1,0 +1,6 @@
+{
+  "endpoint": "/api/profile",
+  "method": "GET",
+  "description": "Get user profile information.",
+  "response_payload": "User profile object from profile.json"
+}

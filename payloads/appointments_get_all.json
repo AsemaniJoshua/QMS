@@ -1,0 +1,6 @@
+{
+  "endpoint": "/api/appointments",
+  "method": "GET",
+  "description": "Get a list of all appointments for the user.",
+  "response_payload": "Array of appointment objects from appointments.json"
+}

@@ -1,0 +1,9 @@
+{
+  "endpoint": "/api/auth/login",
+  "method": "POST",
+  "description": "User login.",
+  "request_payload": {
+    "email": "user@example.com",
+    "password": "userpassword"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "endpoint": "/api/auth/verify-otp",
+  "method": "POST",
+  "description": "Verify OTP for actions like email verification or password reset.",
+  "request_payload": {
+    "otp": "123456"
+  }
+}

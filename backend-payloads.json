@@ -1,0 +1,135 @@
+{
+  "onboarding": {
+    "get_onboarding": {
+      "endpoint": "/api/onboarding",
+      "method": "GET",
+      "description": "Get the content for the onboarding screens.",
+      "response_payload": "Array of onboarding objects from onboarding.json"
+    }
+  },
+  "authentication": {
+    "login": {
+      "endpoint": "/api/auth/login",
+      "method": "POST",
+      "description": "User login.",
+      "request_payload": {
+        "email": "user@example.com",
+        "password": "userpassword"
+      }
+    },
+    "signup": {
+      "endpoint": "/api/auth/signup",
+      "method": "POST",
+      "description": "User registration.",
+      "request_payload": {
+        "fullName": "John Doe",
+        "email": "user@example.com",
+        "password": "userpassword"
+      }
+    },
+    "forgot_password": {
+      "endpoint": "/api/auth/forgot-password",
+      "method": "POST",
+      "description": "Request a password reset.",
+      "request_payload": {
+        "email": "user@example.com"
+      }
+    },
+    "reset_password": {
+      "endpoint": "/api/auth/reset-password",
+      "method": "POST",
+      "description": "Reset user password.",
+      "request_payload": {
+        "password": "newpassword",
+        "confirmPassword": "newpassword"
+      }
+    },
+    "verify_otp": {
+      "endpoint": "/api/auth/verify-otp",
+      "method": "POST",
+      "description": "Verify OTP for actions like email verification or password reset.",
+      "request_payload": {
+        "otp": "123456"
+      }
+    }
+  },
+  "profile": {
+    "get_profile": {
+      "endpoint": "/api/profile",
+      "method": "GET",
+      "description": "Get user profile information.",
+      "response_payload": "User profile object from profile.json"
+    },
+    "update_profile": {
+      "endpoint": "/api/profile",
+      "method": "PUT",
+      "description": "Update user profile information.",
+      "request_payload": {
+        "fullName": "John Doe",
+        "phone": "+1234567890",
+        "email": "user@example.com",
+        "address": "123 Main St, Anytown, USA"
+      }
+    }
+  },
+  "services": {
+    "get_all_services": {
+      "endpoint": "/api/services",
+      "method": "GET",
+      "description": "Get a list of all available services.",
+      "response_payload": "Array of service objects from services.json"
+    },
+    "get_service_by_id": {
+      "endpoint": "/api/services/{id}",
+      "method": "GET",
+      "description": "Get details of a specific service.",
+      "response_payload": "A single service object from services.json"
+    }
+  },
+  "queues": {
+    "get_all_queues": {
+      "endpoint": "/api/queues",
+      "method": "GET",
+      "description": "Get a list of all queues.",
+      "response_payload": "Array of queue objects from queues.json"
+    },
+    "join_queue": {
+      "endpoint": "/api/queues/join",
+      "method": "POST",
+      "description": "Join a specific queue.",
+      "request_payload": {
+        "service_id": "service_id",
+        "location_id": "location_id",
+        "sub_service_id": "sub_service_id"
+      }
+    }
+  },
+  "appointments": {
+    "get_all_appointments": {
+      "endpoint": "/api/appointments",
+      "method": "GET",
+      "description": "Get a list of all appointments for the user.",
+      "response_payload": "Array of appointment objects from appointments.json"
+    },
+    "book_appointment": {
+      "endpoint": "/api/appointments",
+      "method": "POST",
+      "description": "Book a new appointment.",
+      "request_payload": {
+        "service_id": "202",
+        "service_name": "New Connection Inquiry",
+        "organization_name": "Ghana Water Company",
+        "date": "2025-08-25",
+        "time": "10:30 AM"
+      }
+    }
+  },
+  "notifications": {
+    "get_all_notifications": {
+      "endpoint": "/api/notifications",
+      "method": "GET",
+      "description": "Get a list of all notifications for the user.",
+      "response_payload": "Array of notification objects from notifications.json"
+    }
+  }
+}

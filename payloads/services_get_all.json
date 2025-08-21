@@ -1,0 +1,6 @@
+{
+  "endpoint": "/api/services",
+  "method": "GET",
+  "description": "Get a list of all available services.",
+  "response_payload": "Array of service objects from services.json"
+}
