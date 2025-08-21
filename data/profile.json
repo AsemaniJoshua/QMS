@@ -1,0 +1,12 @@
+{
+  "user_id": "u1",
+  "full_name": "Ama Serwaa",
+  "email": "ama.serwaa@example.com",
+  "phone_number": "+233 24 123 4567",
+  "profile_picture": "https://img.freepik.com/free-photo/portrait-beautiful-young-woman-gesturing_23-2148253769.jpg?t=st=1723827765~exp=1723831365~hmac=0815c4452d76061f8c25913b416a83a6784831a3a8a4b8b6e3e3e3e3e3e3e3e3&w=360",
+  "settings": {
+    "push_notifications": true,
+    "sms_notifications": false,
+    "email_notifications": true
+  }
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "admin1",
+    "organization_id": "org1",
+    "name": "Kwame Nkrumah",
+    "email": "kwame.nkrumah@nhia.gov.gh",
+    "role": "Admin"
+  },
+  {
+    "id": "admin2",
+    "organization_id": "org2",
+    "name": "Yaa Asantewaa",
+    "email": "yaa.asantewaa@gwcl.com",
+    "role": "Admin"
+  }
+]

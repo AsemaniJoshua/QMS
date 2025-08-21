@@ -1,0 +1,23 @@
+[
+  {
+    "id": "n1",
+    "title": "Queue Reminder",
+    "message": "You are next in the queue for NHIS Card Renewal. Please proceed to counter 3.",
+    "timestamp": "2025-08-19T10:30:00Z",
+    "read": false
+  },
+  {
+    "id": "n2",
+    "title": "Appointment Confirmed",
+    "message": "Your appointment with Ghana Water Company for a new connection has been confirmed for August 25, 2025, at 10:30 AM.",
+    "timestamp": "2025-08-18T15:00:00Z",
+    "read": false
+  },
+  {
+    "id": "n3",
+    "title": "Payment Successful",
+    "message": "Your ECG prepaid top-up of GHS 50 was successful.",
+    "timestamp": "2025-08-18T12:00:00Z",
+    "read": true
+  }
+]

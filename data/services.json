@@ -1,0 +1,124 @@
+[
+  {
+    "id": "1",
+    "name": "National Health Insurance",
+    "short_name": "NHIS",
+    "logo": "https://th.bing.com/th/id/R.3c3f7c7358f348a4ba808297b3b7f7f1?rik=4j%2fJjY7E%2fJldZA&pid=ImgRaw&r=0",
+    "category": "Government",
+    "locations": [
+      {
+        "id": "101",
+        "name": "Accra Central Office",
+        "address": "123 Health Lane, Accra",
+        "operating_hours": "08:00-17:00 GMT",
+        "working_days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "services": [
+          {
+            "id": "101-1",
+            "name": "New Registration",
+            "description": "Register for a new NHIS card."
+          },
+          {
+            "id": "101-2",
+            "name": "Card Renewal",
+            "description": "Renew your existing NHIS card."
+          }
+        ]
+      },
+      {
+        "id": "102",
+        "name": "Kumasi Branch",
+        "address": "456 Lake Road, Kumasi",
+        "operating_hours": "08:00-17:00 GMT",
+        "working_days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "services": [
+          {
+            "id": "102-1",
+            "name": "New Registration",
+            "description": "Register for a new NHIS card."
+          },
+          {
+            "id": "102-2",
+            "name": "Card Renewal",
+            "description": "Renew your existing NHIS card."
+          },
+          {
+            "id": "102-3",
+            "name": "General Inquiries",
+            "description": "Get help with your NHIS account."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2",
+    "name": "Ghana Water Company",
+    "short_name": "GWC",
+    "logo": "https://media.licdn.com/dms/image/C4D0BAQG5X5n5Z5b5wQ/company-logo_200_200/0/1631365949879?e=2147483647&v=beta&t=Y_2-prh0gB5f-gZ5gZ5gZ5gZ5gZ5gZ5gZ5gZ5gZ5gZ5g",
+    "category": "Utilities",
+    "locations": [
+      {
+        "id": "201",
+        "name": "Accra Main Office",
+        "address": "456 Water Street, Accra",
+        "operating_hours": "08:00-17:00 GMT",
+        "working_days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "services": [
+          {
+            "id": "201-1",
+            "name": "Bill Payment",
+            "description": "Pay your water bill."
+          },
+          {
+            "id": "201-2",
+            "name": "New Connection",
+            "description": "Apply for a new water connection."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "3",
+    "name": "Electricity Company of Ghana",
+    "short_name": "ECG",
+    "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/c/c8/ECG_logo.png/220px-ECG_logo.png",
+    "category": "Utilities",
+    "locations": [
+      {
+        "id": "301",
+        "name": "Accra East Customer Service",
+        "address": "789 Power Avenue, Accra",
+        "operating_hours": "08:00-17:00 GMT",
+        "working_days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "services": [
+          {
+            "id": "301-1",
+            "name": "Prepaid Top-up",
+            "description": "Top-up your prepaid meter."
+          },
+          {
+            "id": "301-2",
+            "name": "Postpaid Bill Payment",
+            "description": "Pay your postpaid electricity bill."
+          }
+        ]
+      },
+      {
+        "id": "302",
+        "name": "Tema Regional Office",
+        "address": "101 Industrial Area, Tema",
+        "operating_hours": "08:00-17:00 GMT",
+        "working_days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "services": [
+          {
+            "id": "302-1",
+            "name": "Meter Issues",
+            "description": "Report issues with your electricity meter."
+          }
+        ]
+      }
+    ]
+  }
+]

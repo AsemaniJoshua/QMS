@@ -1,0 +1,20 @@
+[
+  {
+    "queue_id": "q1",
+    "service_id": "1",
+    "service_name": "NHIS Card Renewal",
+    "organization_name": "National Health Insurance",
+    "your_position": 5,
+    "total_in_queue": 25,
+    "estimated_wait_time": "30 minutes"
+  },
+  {
+    "queue_id": "q2",
+    "service_id": "301",
+    "service_name": "Prepaid Top-up",
+    "organization_name": "Electricity Company of Ghana",
+    "your_position": 12,
+    "total_in_queue": 50,
+    "estimated_wait_time": "1 hour 15 minutes"
+  }
+]

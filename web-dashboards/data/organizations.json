@@ -1,0 +1,26 @@
+[
+  {
+    "id": "org1",
+    "name": "National Health Insurance Authority",
+    "short_name": "NHIA",
+    "logo": "https://th.bing.com/th/id/R.3c3f7c7358f348a4ba808297b3b7f7f1?rik=4j%2fJjY7E%2fJldZA&pid=ImgRaw&r=0",
+    "category": "Government",
+    "description": "Manages national health insurance scheme."
+  },
+  {
+    "id": "org2",
+    "name": "Ghana Water Company Limited",
+    "short_name": "GWCL",
+    "logo": "https://media.licdn.com/dms/image/C4D0BAQG5X5n5Z5b5wQ/company-logo_200_200/0/1631365949879?e=2147483647&v=beta&t=Y_2-prh0gB5f-gZ5gZ5gZ5gZ5gZ5gZ5gZ5gZ5gZ5gZ5g",
+    "category": "Utilities",
+    "description": "Provides water utility services."
+  },
+  {
+    "id": "org3",
+    "name": "Electricity Company of Ghana",
+    "short_name": "ECG",
+    "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/c/c8/ECG_logo.png/220px-ECG_logo.png",
+    "category": "Utilities",
+    "description": "Distributes electricity in Ghana."
+  }
+]

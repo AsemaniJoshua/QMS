@@ -1,0 +1,26 @@
+[
+  {
+    "id": "officer1",
+    "organization_id": "org1",
+    "location_id": "loc1",
+    "name": "John Doe",
+    "email": "john.doe@nhia.gov.gh",
+    "role": "Queue Manager"
+  },
+  {
+    "id": "officer2",
+    "organization_id": "org1",
+    "location_id": "loc1",
+    "name": "Jane Smith",
+    "email": "jane.smith@nhia.gov.gh",
+    "role": "Service Agent"
+  },
+  {
+    "id": "officer3",
+    "organization_id": "org2",
+    "location_id": "loc3",
+    "name": "Peter Jones",
+    "email": "peter.jones@gwcl.com",
+    "role": "Customer Service"
+  }
+]

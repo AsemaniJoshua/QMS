@@ -1,0 +1,20 @@
+[
+  {
+    "appointment_id": "a1",
+    "service_id": "202",
+    "service_name": "New Connection Inquiry",
+    "organization_name": "Ghana Water Company",
+    "date": "2025-08-25",
+    "time": "10:30 AM",
+    "status": "Confirmed"
+  },
+  {
+    "appointment_id": "a2",
+    "service_id": "103",
+    "service_name": "General Inquiries",
+    "organization_name": "National Health Insurance",
+    "date": "2025-08-28",
+    "time": "2:00 PM",
+    "status": "Pending"
+  }
+]

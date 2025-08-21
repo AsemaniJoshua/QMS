@@ -1,0 +1,35 @@
+[
+  {
+    "id": "qs1",
+    "organization_id": "org1",
+    "location_id": "loc1",
+    "service_id": "101-1",
+    "user_id": "user123",
+    "user_name": "Ama Serwaa",
+    "queue_number": 1,
+    "status": "waiting",
+    "joined_at": "2025-08-19T09:00:00Z"
+  },
+  {
+    "id": "qs2",
+    "organization_id": "org1",
+    "location_id": "loc1",
+    "service_id": "101-1",
+    "user_id": "user124",
+    "user_name": "Kofi Mensah",
+    "queue_number": 2,
+    "status": "waiting",
+    "joined_at": "2025-08-19T09:05:00Z"
+  },
+  {
+    "id": "qs3",
+    "organization_id": "org3",
+    "location_id": "loc4",
+    "service_id": "301-1",
+    "user_id": "user125",
+    "user_name": "Adwoa Boateng",
+    "queue_number": 1,
+    "status": "waiting",
+    "joined_at": "2025-08-19T09:10:00Z"
+  }
+]

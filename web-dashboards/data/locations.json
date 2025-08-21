@@ -1,0 +1,34 @@
+[
+  {
+    "id": "loc1",
+    "organization_id": "org1",
+    "name": "NHIA Accra Central",
+    "address": "123 Health Lane, Accra",
+    "operating_hours": "08:00-17:00 GMT",
+    "working_days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+  },
+  {
+    "id": "loc2",
+    "organization_id": "org1",
+    "name": "NHIA Kumasi Branch",
+    "address": "456 Lake Road, Kumasi",
+    "operating_hours": "08:00-17:00 GMT",
+    "working_days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+  },
+  {
+    "id": "loc3",
+    "organization_id": "org2",
+    "name": "GWCL Accra Main",
+    "address": "456 Water Street, Accra",
+    "operating_hours": "08:00-17:00 GMT",
+    "working_days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+  },
+  {
+    "id": "loc4",
+    "organization_id": "org3",
+    "name": "ECG Accra East",
+    "address": "789 Power Avenue, Accra",
+    "operating_hours": "08:00-17:00 GMT",
+    "working_days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+  }
+]

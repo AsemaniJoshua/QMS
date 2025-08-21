@@ -1,0 +1,21 @@
+
+[
+  {
+    "id": "1",
+    "image": "https://img.freepik.com/free-vector/appointment-booking-with-calendar_23-2148553322.jpg?t=st=1723826935~exp=1723830535~hmac=0829753a7af195c1bbdc48624d79d5f4f32a482b55cb4231c39532c83d5514f8&w=740",
+    "title": "Welcome to QueueLess",
+    "description": "Say goodbye to long queues and waiting times. Your time is valuable, and we are here to help you save it."
+  },
+  {
+    "id": "2",
+    "image": "https://img.freepik.com/free-vector/real-time-synchronization-abstract-concept-illustration_335657-3732.jpg?t=st=1723827013~exp=1723830613~hmac=5f3578c47a8a26e233c6a62a1b30d157f79e4f67f4e2a8368e6365e3d789d438&w=740",
+    "title": "Real-time Queue Updates",
+    "description": "Monitor your queue position in real-time and get notified when it's your turn. No more guessing, no more stress."
+  },
+  {
+    "id": "3",
+    "image": "https://img.freepik.com/free-vector/online-doctor-concept-illustration_114360-18695.jpg?t=st=1723827055~exp=1723830655~hmac=106a8881961378f8b7f33be820a814a45c53743a68a1c43d0d144c9b31e9152d&w=740",
+    "title": "Book Appointments with Ease",
+    "description": "Schedule appointments with various service providers directly from the app. It's simple, fast, and convenient."
+  }
+]

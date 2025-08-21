@@ -1,29 +1,55 @@
-import { NOTIFICATIONS, Notification } from '@/data/mock';
 import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import { FlatList, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import notificationsData from '@/data/notifications.json';
 
 const NotificationScreen = () => {
-    const [notifications, setNotifications] = useState<Notification[]>(NOTIFICATIONS);
+    const [notifications, setNotifications] = useState(notificationsData);
+    const router = useRouter();
 
-    const renderItem = ({ item }: { item: Notification }) => (
-        <View className={`p-4 rounded-2xl mb-3 flex-row items-start ${item.read ? 'bg-white' : 'bg-blue-50'}`}>
-            <View className={`w-10 h-10 rounded-full items-center justify-center mr-4 ${item.read ? 'bg-gray-100' : 'bg-blue-100'}`}>
-                <Ionicons name={item.icon} size={22} color={item.read ? '#6B7280' : item.iconColor} />
-            </View>
-            <View className="flex-1">
-                <View className="flex-row justify-between items-center mb-1">
-                    <Text className={`font-bold text-base flex-1 ${item.read ? 'text-gray-600' : 'text-gray-800'}`} numberOfLines={1}>
+    const getIconForNotification = (title: string) => {
+        if (title.toLowerCase().includes('queue')) return 'people-outline';
+        if (title.toLowerCase().includes('appointment')) return 'calendar-outline';
+        if (title.toLowerCase().includes('payment')) return 'card-outline';
+        return 'notifications-outline';
+    }
+
+    const handleMarkAllAsRead = () => {
+        setNotifications(notifications.map(notif => ({ ...notif, read: true })));
+    };
+
+    type IconName = keyof typeof Ionicons.glyphMap;
+
+    const getIconForNotification = (title: string): IconName => {
+        if (title.toLowerCase().includes('queue')) return 'people-outline';
+        if (title.toLowerCase().includes('appointment')) return 'calendar-outline';
+        if (title.toLowerCase().includes('payment')) return 'card-outline';
+        return 'notifications-outline';
+    }
+
+    const handleMarkAllAsRead = () => {
+        setNotifications(notifications.map(notif => ({ ...notif, read: true })));
+    };
+
+    const renderItem = ({ item }: { item: typeof notificationsData[0] }) => (
+        <TouchableOpacity onPress={() => router.push({ pathname: '/others/NotificationDetailsScreen', params: { ...item } })}>
+            <View className={`p-4 rounded-2xl mb-3 flex-row items-start ${!item.read ? 'bg-blue-50' : 'bg-white'}`}>
+                <View className={`w-10 h-10 rounded-full items-center justify-center mr-4 ${!item.read ? 'bg-blue-100' : 'bg-gray-100'}`}>
+                    <Ionicons name={getIconForNotification(item.title)} size={22} color={!item.read ? '#2563EB' : '#6B7280'} />
+                </View>
+                <View className="flex-1">
+                    <Text className={`font-bold text-base flex-1 ${!item.read ? 'text-gray-800' : 'text-gray-600'}`} numberOfLines={1}>
                         {item.title}
                     </Text>
-                    <Text className="text-xs text-gray-400 ml-2">{item.time}</Text>
+                    <Text className={`text-sm ${!item.read ? 'text-gray-700' : 'text-gray-500'}`}>
+                        {item.message}
+                    </Text>
+                    <Text className="text-xs text-gray-400 mt-1">{new Date(item.timestamp).toLocaleString()}</Text>
                 </View>
-                <Text className={`text-sm ${item.read ? 'text-gray-500' : 'text-gray-700'}`}>
-                    {item.message}
-                </Text>
             </View>
-        </View>
+        </TouchableOpacity>
     );
 
     return (
@@ -32,9 +58,14 @@ const NotificationScreen = () => {
                 {/* Header with Title and Clear Button */}
                 <View className="flex-row justify-between items-center mb-6">
                     <Text className="text-3xl font-bold text-gray-800">Notifications</Text>
-                    <TouchableOpacity onPress={() => setNotifications([])}>
-                        <Text className="text-blue-500 font-semibold">Clear All</Text>
-                    </TouchableOpacity>
+                    <View className="flex-row">
+                        <TouchableOpacity onPress={handleMarkAllAsRead} className="mr-4">
+                            <Text className="text-blue-600 font-semibold">Mark All as Read</Text>
+                        </TouchableOpacity>
+                        <TouchableOpacity onPress={() => setNotifications([])}>
+                            <Text className="text-blue-600 font-semibold">Clear All</Text>
+                        </TouchableOpacity>
+                    </View>
                 </View>
 
                 {/* Notifications List */}
