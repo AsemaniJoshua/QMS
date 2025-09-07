@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { useRouter, Router } from 'expo-router';
 import React from 'react';
 import { Image, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -8,7 +8,7 @@ import profileData from '@/data/profile.json';
 interface MenuItem {
     title: string;
     icon: keyof typeof Ionicons.glyphMap;
-    screen: string;
+    screen: Parameters<Router['push']>[0];
     color?: string;
 }
 
@@ -44,7 +44,7 @@ const ProfileScreen = () => {
                                 key={item.title}
                                 onPress={() => router.push(item.screen)}
                                 className={`flex-row items-center p-4 ${index !== menuItems.length - 1 ? 'border-b border-gray-100' : ''}`}>
-                                <Ionicons name={item.icon} size={24} color={item.color ? item.color : '#6B7280'} />
+                                <Ionicons name={item.icon} size={24} color={item.color || '#6B7280'} />
                                 <Text className={`flex-1 ml-4 text-base ${item.color ? 'text-red-500' : 'text-gray-800'}`}>{item.title}</Text>
                                 <Ionicons name="chevron-forward-outline" size={24} color="#9CA3AF" />
                             </TouchableOpacity>

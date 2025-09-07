@@ -17,7 +17,7 @@ const EditProfileScreen = () => {
     // Simulate saving profile changes
     console.log('Saving profile:', { fullName, email, phoneNumber, address });
     Toast.show({
-      type: 'sweetalert',
+      type: 'customAlert',
       text1: 'Profile Updated',
       text2: 'Your profile has been saved successfully!',
       props: { type: 'success' }

@@ -12,23 +12,38 @@ const LoginScreen = () => {
   const router = useRouter();
 
   const handleLogin = async () => {
-    // Simulate a login process
-    if (email === 'test@example.com' && password === 'password') {
-      try {
-        await AsyncStorage.setItem('userToken', 'dummy-token');
+    if (!email || !password) {
+        Alert.alert('Error', 'Please fill all fields.');
+        return;
+    }
+
+    try {
+        const user_data = await AsyncStorage.getItem(email);
+
+        if (!user_data) {
+            Alert.alert('Error', 'User with this email does not exist.');
+            return;
+        }
+
+        const user = JSON.parse(user_data);
+
+        if (user.password !== password) {
+            Alert.alert('Error', 'Invalid password.');
+            return;
+        }
+
+        await AsyncStorage.setItem('currentUser', email);
+
         Toast.show({
-          type: 'sweetalert',
-          text1: 'Login Successful',
-          text2: 'Welcome back!',
-          props: { type: 'success' }
+            type: 'customAlert',
+            text1: 'Login Successful',
+            text2: 'Welcome back!',
+            props: { type: 'success' }
         });
         router.replace('/(tabs)');
-      } catch (e) {
-        Alert.alert('Error', 'Failed to save login data.');
-        console.error(e);
-      }
-    } else {
-      Alert.alert('Login Failed', 'Invalid email or password.');
+    } catch (error) {
+        console.error('Error logging in:', error);
+        Alert.alert('Error', 'Something went wrong. Please try again.');
     }
   };
 

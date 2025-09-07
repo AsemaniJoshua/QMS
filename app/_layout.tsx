@@ -1,18 +1,49 @@
-import { Stack, SplashScreen, useRouter } from "expo-router";
-import { SafeAreaProvider } from "react-native-safe-area-context";
-import "./global.css"
-import { useEffect, useState } from "react";
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import Toast from 'react-native-toast-message';
-import { View, Text } from 'react-native';
 
-// Keep the splash screen visible while we fetch resources
-SplashScreen.preventAutoHideAsync();
+import { Stack } from "expo-router";
+import { Text, View, Platform } from 'react-native';
+import { SafeAreaProvider } from "react-native-safe-area-context";
+import Toast from 'react-native-toast-message';
+import "./global.css";
+import { useEffect } from "react";
+import * as Notifications from 'expo-notifications';
+import Constants from 'expo-constants';
+
+// Notifications.setNotificationHandler({
+//   handleNotification: async () => ({
+//     shouldShowAlert: true,
+//     shouldPlaySound: false,
+//     shouldSetBadge: false,
+//   }),
+// });
+
+// async function registerForPushNotificationsAsync() {
+//   let token;
+//   if (Platform.OS === 'android') {
+//     await Notifications.setNotificationChannelAsync('default', {
+//       name: 'default',
+//       importance: Notifications.AndroidImportance.MAX,
+//       vibrationPattern: [0, 250, 250, 250],
+//       lightColor: '#FF231F7C',
+//     });
+//   }
+
+//   const { status: existingStatus } = await Notifications.getPermissionsAsync();
+//   let finalStatus = existingStatus;
+//   if (existingStatus !== 'granted') {
+//     const { status } = await Notifications.requestPermissionsAsync();
+//     finalStatus = status;
+//   }
+//   if (finalStatus !== 'granted') {
+//     alert('Failed to get push token for push notification!');
+//     return;
+//   }
+//   token = (await Notifications.getExpoPushTokenAsync({ projectId: Constants.expoConfig.extra.eas.projectId })).data;
+//   console.log(token);
+
+//   return token;
+// }
 
 const toastConfig = {
-  /*
-    Overwrite default toast type
-    */
   success: ({ text1, props }: any) => (
     <View style={{ height: 60, width: '90%', backgroundColor: 'green', padding: 8, borderRadius: 10, justifyContent: 'center', alignItems: 'center' }}>
       <Text style={{ color: 'white', fontSize: 16, fontWeight: 'bold' }}>{text1}</Text>
@@ -31,10 +62,7 @@ const toastConfig = {
       <Text style={{ color: 'white', fontSize: 14 }}>{props.uuid}</Text>
     </View>
   ),
-  /*
-    You can add custom toast type as well. 
-    */
-  sweetalert: ({ text1, text2, props }: any) => (
+  customAlert: ({ text1, text2, props }: any) => (
     <View style={{
       height: 80,
       width: '90%',
@@ -63,40 +91,39 @@ const toastConfig = {
   )
 };
 
+// async function schedulePushNotification() {
+//   const existingNotifications = await Notifications.getAllScheduledNotificationsAsync();
+//   if (existingNotifications.length > 0) {
+//     return;
+//   }
+//   await Notifications.scheduleNotificationAsync({
+//     content: {
+//       title: "Don't forget to use the app!",
+//       body: 'Here is the notification body',
+//       data: { data: 'goes here' },
+//     },
+//     trigger: { seconds: 300, repeats: true }, // 5 minutes
+//   });
+// }
+
 export default function RootLayout() {
-  const router = useRouter();
-  const [appIsReady, setAppIsReady] = useState(false);
 
   useEffect(() => {
-    async function prepare() {
-      try {
-        const userToken = await AsyncStorage.getItem('userToken');
-        if (!userToken) {
-          router.replace('/auth/login');
-        } else {
-          router.replace('/(tabs)');
-        }
-      } catch (e) {
-        console.warn(e);
-      } finally {
-        setAppIsReady(true);
-        SplashScreen.hideAsync();
-      }
-    }
-
-    prepare();
+    // registerForPushNotificationsAsync();
+    // schedulePushNotification();
   }, []);
-
-  if (!appIsReady) {
-    return null;
-  }
 
   return (
     <SafeAreaProvider>
       <Stack>
+        {/* <Stack.Screen name="SplashScreen" options={{ headerShown: false }} /> */}
         <Stack.Screen name="index" options={{ headerShown: false }} />
         <Stack.Screen name="onboarding" options={{ headerShown: false }} />
         <Stack.Screen name="auth/index" options={{ headerShown: false }} />
+        <Stack.Screen name="auth/login" options={{ headerShown: false }} />
+        <Stack.Screen name="auth/signup" options={{ headerShown: false }} />
+        <Stack.Screen name="auth/otpVerification" options={{ headerShown: false }} />
+        <Stack.Screen name="auth/resetPassword" options={{ headerShown: false }} />
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="others/History" options={{ headerShown: false }} />
         <Stack.Screen name="others/ServicesScreen" options={{ headerShown: false }} />
@@ -106,6 +133,7 @@ export default function RootLayout() {
         <Stack.Screen name="service/[id]" options={{ headerShown: false }} />
         <Stack.Screen name="others/NotificationDetailsScreen" options={{ headerShown: false }} />
         <Stack.Screen name="others/Services" options={{ headerShown: false }} />
+        <Stack.Screen name="chat" options={{ headerShown: false }} />
       </Stack>
       <Toast config={toastConfig} />
     </SafeAreaProvider>

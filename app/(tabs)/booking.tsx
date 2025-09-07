@@ -3,9 +3,11 @@ import React, { useState } from 'react';
 import { FlatList, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import appointmentsData from '@/data/appointments.json';
+import { useNavigation } from 'expo-router';
 
 const BookingScreen = () => {
     const [activeTab, setActiveTab] = useState('Upcoming');
+    const navigation = useNavigation();
 
     const today = new Date();
     today.setHours(0, 0, 0, 0); 
@@ -58,7 +60,7 @@ const BookingScreen = () => {
                     </TouchableOpacity>
                     <TouchableOpacity
                         className={`flex-1 p-2 rounded-full ${activeTab === 'Past' ? 'bg-white shadow' : ''}`}
-                        onPress={() => setActiveTab('Past')}
+                        onPress={() => navigation.navigate('past')}
                     >
                         <Text className={`text-center font-semibold ${activeTab === 'Past' ? 'text-blue-600' : 'text-gray-600'}`}>Past</Text>
                     </TouchableOpacity>

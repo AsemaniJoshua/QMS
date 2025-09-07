@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { Text, TextInput, TouchableOpacity, View, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Toast from 'react-native-toast-message';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const SignUpScreen = () => {
   const [fullName, setFullName] = useState('');
@@ -12,20 +13,43 @@ const SignUpScreen = () => {
   const [confirmPassword, setConfirmPassword] = useState('');
   const router = useRouter();
 
-  const handleSignUp = () => {
+  const handleSignUp = async () => {
     if (password !== confirmPassword) {
       Alert.alert('Error', 'Passwords do not match.');
       return;
     }
-    // Simulate a signup process
-    console.log('Simulating signup with:', { fullName, email, password });
-    Toast.show({
-      type: 'sweetalert',
-      text1: 'Account Created',
-      text2: 'Your account has been created successfully!',
-      props: { type: 'success' }
-    });
-    router.replace('/(tabs)');
+
+    if (!fullName || !email || !password) {
+        Alert.alert('Error', 'Please fill all fields.');
+        return;
+    }
+
+    try {
+        const existingUser = await AsyncStorage.getItem(email);
+        if (existingUser) {
+            Alert.alert('Error', 'User with this email already exists.');
+            return;
+        }
+
+        const userData = {
+            fullName,
+            email,
+            password
+        }
+
+        await AsyncStorage.setItem(email, JSON.stringify(userData));
+
+        Toast.show({
+            type: 'customAlert',
+            text1: 'Account Created',
+            text2: 'Your account has been created successfully!',
+            props: { type: 'success' }
+        });
+        router.replace('/(tabs)');
+    } catch (error) {
+        console.error('Error signing up:', error);
+        Alert.alert('Error', 'Something went wrong. Please try again.');
+    }
   };
 
   return (

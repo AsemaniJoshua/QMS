@@ -4,6 +4,8 @@ import React, { useState, useEffect } from 'react';
 import { Alert, Image, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import servicesData from '@/data/services.json';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as Notifications from 'expo-notifications';
 
 const ServiceDetailScreen = () => {
     const { id } = useLocalSearchParams();
@@ -50,18 +52,52 @@ const ServiceDetailScreen = () => {
         return totalCurrentMinutes >= totalOpenMinutes && totalCurrentMinutes <= totalCloseMinutes;
     };
 
-    const handleJoinQueue = (locationId: string, subServiceId: string, subServiceName: string) => {
+    const handleJoinQueue = async (locationId: string, subServiceId: string, subServiceName: string) => {
         Alert.alert(
             'Confirm',
             `Are you sure you want to join the queue for ${subServiceName} at ${selectedLocation?.name}?`,
             [
                 { text: 'Cancel', style: 'cancel' },
-                { text: 'Join', onPress: () => {
-                    // Here you would add the logic to actually join the queue.
-                    // This would involve sending data to your backend: service.id, locationId, subServiceId
-                    Alert.alert('Success', `You have joined the queue for ${subServiceName} at ${selectedLocation?.name}.`);
-                    router.back();
-                } },
+                {
+                    text: 'Join', onPress: async () => {
+                        try {
+                            const queueKey = `queue-${service.id}-${locationId}-${subServiceId}`;
+                            const queueData = await AsyncStorage.getItem(queueKey);
+                            const queue = queueData ? JSON.parse(queueData) : [];
+                            const userQueueNumber = queue.length + 1;
+
+                            const currentUser = await AsyncStorage.getItem('currentUser');
+                            if (!currentUser) {
+                                Alert.alert('Error', 'You need to be logged in to join a queue.');
+                                return;
+                            }
+
+                            const newQueueEntry = {
+                                userId: currentUser,
+                                joinedAt: new Date().toISOString(),
+                                queueNumber: userQueueNumber
+                            };
+
+                            queue.push(newQueueEntry);
+                            await AsyncStorage.setItem(queueKey, JSON.stringify(queue));
+
+                            Alert.alert('Success', `You have joined the queue for ${subServiceName} at ${selectedLocation?.name}. You are number ${userQueueNumber} in the queue.`);
+
+                            await Notifications.scheduleNotificationAsync({
+                                content: {
+                                    title: "You have joined a queue!",
+                                    body: `You are number ${userQueueNumber} in the queue for ${subServiceName} at ${selectedLocation?.name}.`,
+                                },
+                                trigger: null, // immediate notification
+                            });
+
+                            router.back();
+                        } catch (error) {
+                            console.error('Error joining queue:', error);
+                            Alert.alert('Error', 'Something went wrong. Please try again.');
+                        }
+                    }
+                },
             ]
         );
     }
